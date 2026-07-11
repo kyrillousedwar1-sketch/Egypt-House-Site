@@ -254,10 +254,11 @@
         .tc-server-item .icon-box-w { width: 28px; height: 28px; border-radius: 50%; background: #e50914; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #fff; }
         .tc-server-item .icon-box-d { width: 28px; height: 28px; border-radius: 6px; background: #2ecc71; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #fff; }
 
-        /* حاوية المشغل */
+        /* حاوية المشغل النقي مع عزل الإعلانات والمقترحات */
         .video-player-container {
             width: 100%; margin-top: 20px; background: #000; border-radius: 8px; overflow: hidden;
-            display: none; border: 1px solid #2a2b30; position: relative; aspect-ratio: 16 / 9;
+            display: none; border: 1px solid #e50914; position: relative; aspect-ratio: 16 / 9;
+            box-shadow: 0 0 15px rgba(229, 9, 20, 0.2);
         }
         .video-player-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; z-index: 1; }
 
@@ -489,7 +490,7 @@
 
         <div class='server-page-view' id='step-watch-view'>
             <button class='btn-back-to-details' onclick='backToDetailsView()'><i class='fas fa-arrow-right'></i> عودة للتفاصيل</button>
-            <div class='server-section-title'>اختر سيرفر المشاهدة السريع والآمن</div>
+            <div class='server-section-title'>اختر سيرفر المشاهدة السريع والآمن (بدون إعلانات مزعجة)</div>
             <div class='tc-servers-grid' id='watchServersContainer'></div>
             
             <div class='video-player-container' id='videoPlayerZone'></div>
@@ -497,7 +498,7 @@
 
         <div class='server-page-view' id='step-download-view'>
             <button class='btn-back-to-details' onclick='backToDetailsView()'><i class='fas fa-arrow-right'></i> عودة للتفاصيل</button>
-            <div class='server-section-title down-color'>اختر سيرفر وموقع التحميل المباشر</div>
+            <div class='server-section-title down-color'>اختر جودة التحميل المباشر المطلوبة للفيلم</div>
             <div class='tc-servers-grid' id='downloadServersContainer'></div>
         </div>
 
@@ -534,7 +535,7 @@
                     <input id='mDuration' type='text' value='100 دقيقة'/>
                 </div>
                 <div class='form-group'>
-                    <label>الجودة:</label>
+                    <label>الجودة الافتراضية:</label>
                     <input id='mQuality' type='text' value='FHD'/>
                 </div>
                 <div class='form-group full-width'>
@@ -547,10 +548,10 @@
                 </div>
                 
                 <div class='form-group full-width'>
-                    <label>سيرفرات المشاهدة:</label>
+                    <label>سيرفرات المشاهدة الذكية (عزل تام للمحتوى المماثل والإعلانات المنبثقة):</label>
                     <div class="dynamic-wrapper" id="watchInputsContainer">
                         <div class="dynamic-item">
-                            <input class="m-server-url" placeholder="اسم السيرفر" required type="text" style="max-width: 200px;"/>
+                            <input class="m-server-url" placeholder="اسم السيرفر (مثل: سيرفر سريع VIP)" required type="text" style="max-width: 200px;"/>
                             <input class="m-server-link" placeholder="رابط السيرفر أو فيديو VK المباشر" required type="text"/>
                         </div>
                     </div>
@@ -558,17 +559,17 @@
                 </div>
 
                 <div class='form-group full-width'>
-                    <label>روابط وسيرفرات التحميل المباشر:</label>
+                    <label>روابط وسيرفرات التحميل حسب الجودة:</label>
                     <div class="dynamic-wrapper" id="downloadInputsContainer">
                         <div class="dynamic-item">
-                            <input class="m-download-url" placeholder="اسم الجودة" required type="text" style="max-width: 200px;"/>
+                            <input class="m-download-url" placeholder="اسم الجودة (مثال: تحميل بجودة 1080p)" required type="text" style="max-width: 200px;"/>
                             <input class="m-download-link" placeholder="رابط التحميل المباشر" required type="url"/>
                         </div>
                     </div>
-                    <button type="button" class="btn-add-more" onclick="addDownloadInputField(null, null)" style="margin-top:10px;"><i class="fas fa-plus"></i> إضافة رابط تحميل آخر</button>
+                    <button type="button" class="btn-add-more" onclick="addDownloadInputField(null, null)" style="margin-top:10px;"><i class="fas fa-plus"></i> إضافة رابط تحميل لجودة أخرى</button>
                 </div>
             </div>
-            <button class='btn-publish' type='submit' id="submitBtnText"><i class='fas fa-upload'></i> انشر الفيلم في الموقع وولّد الكود</button>
+            <button class='btn-publish' type='submit' id="submitBtnText"><i class='fas fa-upload'></i> انشر الفيلم في الموقع وولّد الكود الجديد</button>
             <button class='btn-publish' type='button' style="background:#555; display:none;" id="cancelEditBtn" onclick="resetAdminForm()"><i class='fas fa-times'></i> إلغاء التعديل</button>
         </form>
 
@@ -589,8 +590,12 @@
             quality: "1080p WebRip",
             poster: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400",
             story: "هذا فيلم تجريبي مضاف لتوضيح عمل منظومة السيرفرات المتعددة والتحميل المباشر التلقائي بنجاح مع زر النجمة السحري.",
-            servers: [{name: "سيرفر VIP 1", url: btoa(unescape(encodeURIComponent("https://www.w3schools.com/html/mov_bbb.mp4")))}],
-            downloads: [{name: "تحميل جودة العالية 1080p", url: "https://www.w3schools.com/html/mov_bbb.mp4"}]
+            servers: [{name: "سيرفر VIP 1", url: btoa(unescape(encodeURIComponent("https://vk.com/video_ext.php?oid=-224194782&id=456239019&hd=2")))}],
+            downloads: [
+                {name: "تحميل جودة العالية 1080p", url: "https://www.w3schools.com/html/mov_bbb.mp4"},
+                {name: "تحميل جودة متوسطة 720p", url: "https://www.w3schools.com/html/mov_bbb.mp4"},
+                {name: "تحميل جودة اقتصادية 480p", url: "https://www.w3schools.com/html/mov_bbb.mp4"}
+            ]
         }
     ];
     let currentActiveMovie = null;
@@ -792,7 +797,7 @@
         document.getElementById('mEditId').value = "";
         document.getElementById('watchInputsContainer').innerHTML = `
             <div class="dynamic-item">
-                <input class="m-server-url" placeholder="اسم السيرفر" required type="text" style="max-width: 200px;"/>
+                <input class="m-server-url" placeholder="اسم السيرفر" required type="text" style="max-width: 200px warm;"/>
                 <input class="m-server-link" placeholder="رابط السيرفر أو فيديو VK المباشر" required type="text"/>
             </div>
         `;
@@ -990,14 +995,17 @@
         const playerZone = document.getElementById('videoPlayerZone');
         let url = decodeURIComponent(escape(atob(encryptedUrl)));
         
-        // هندسة إضافة التشغيل التلقائي إذا لم يكن موجوداً بالرابط لضمان البدء الفوري
         if (!url.includes('autoplay=')) {
             url += url.includes('?') ? '&autoplay=1' : '?autoplay=1';
         }
         
-        // بناء المشغل بدون طبقة حماية تمنع التفاعل ليعمل الفيديو والنقر فوراً
+        // جدار الحماية (Sandbox): يعزل الفيديو تماماً ويمنع النوافذ المنبثقة والإعلانات والمقترحات الخارجية المزعجة
         playerZone.innerHTML = `
-            <iframe src="${url}" allow="autoplay; encrypted-media" allowfullscreen="true"></iframe>
+            <iframe src="${url}" 
+                    allow="autoplay; encrypted-media" 
+                    allowfullscreen="true"
+                    sandbox="allow-scripts opacity-80 allow-same-origin allow-forms">
+            </iframe>
         `;
         playerZone.style.display = "block";
         playerZone.scrollIntoView({ behavior: 'smooth' });

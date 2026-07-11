@@ -480,4 +480,636 @@
 
 <div class='movie-modal' id='movieModal'>
     <div class='modal-bg-blur' id='modalBgBlur'></div>
-    <
+    <div class='modal-content'>
+        <i class='fas fa-times close-modal-top' onclick='closeMovieDetails()'></i>
+        
+        <div id='step-details-view'>
+            <img alt='بوستر الفيلم' class='tc-details-poster' id='mdPoster' src=''/>
+            <div class='movie-main-title' id='mdTitle'></div>
+            
+            <div class='info-box'>
+                <p class='info-box-title'><i class='fas fa-align-right'></i> قصة الفيلم</p>
+                <div id='mdStory' style='line-height: 1.6; color: #ccc; font-size: 14px;'></div>
+            </div>
+
+            <div class='info-box'>
+                <p class='info-box-title'><i class='fas fa-info-circle'></i> تفاصيل العرض</p>
+                <ul class='info-list'>
+                    <li><i class='fas fa-film'></i> القسم المضاف: <span id='mdCategory'></span></li>
+                    <li><i class='fas fa-tags'></i> نوع وتصنيف الفيلم: <span id='mdGenre'></span></li>
+                    <li><i class='fas fa-clock'></i> مدة العرض الإجمالية: <span id='mdDuration'></span></li>
+                    <li><i class='fas fa-video'></i> جودة العرض المتاحة: <span id='mdQuality'></span></li>
+                    <li><i class='fas fa-calendar-alt'></i> سنة إصدار الفيلم: <span id='mdYear'></span></li>
+                </ul>
+            </div>
+
+            <div class='action-buttons-flex'>
+                <div class='btn-action-trigger watch' onclick='showServerPage("watch")'>
+                    <i class='fas fa-play-circle'></i>
+                    <span>مشاهدة الآن</span>
+                    <span style='font-size:11px; opacity:0.6; font-weight:normal; margin-top:3px;'>سيرفرات متعددة Vip</span>
+                </div>
+                <div class='btn-action-trigger download' onclick='showServerPage("download")'>
+                    <i class='fas fa-download'></i>
+                    <span>تحميل الآن</span>
+                    <span style='font-size:11px; opacity:0.6; font-weight:normal; margin-top:3px;'>روابط تحميل مباشرة</span>
+                </div>
+            </div>
+        </div>
+
+        <div class='server-page-view' id='step-watch-view'>
+            <button class='btn-back-to-details' onclick='backToDetailsView()'><i class='fas fa-arrow-right'></i> عودة للتفاصيل</button>
+            <div class='server-section-title'>اختر سيرفر المشاهدة السريع والآمن</div>
+            <div class='tc-servers-grid' id='watchServersContainer'></div>
+            
+            <div class='video-player-container' id='videoPlayerZone'></div>
+        </div>
+
+        <div class='server-page-view' id='step-download-view'>
+            <button class='btn-back-to-details' onclick='backToDetailsView()'><i class='fas fa-arrow-right'></i> عودة للتفاصيل</button>
+            <div class='server-section-title down-color'>اختر سيرفر وموقع التحميل المباشر</div>
+            <div class='tc-servers-grid' id='downloadServersContainer'></div>
+        </div>
+
+    </div>
+</div>
+
+<div class='admin-panel' id='adminPanel'>
+    <div class='main-container'>
+        <h2 style='color: #e50914; margin-bottom: 25px;' id="adminPanelTitle"><i class='fas fa-plus-circle'></i> لوحة إضافة ونشر فيلم جديد تلقائياً</h2>
+        <form id='movieForm' onsubmit='publishNewMovie(event)'>
+            <input type="hidden" id="mEditId" value="">
+            <div class='form-grid'>
+                <div class='form-group'>
+                    <label>اسم الفيلم بالكامل:</label>
+                    <input id='mTitle' placeholder='مثال: فيلم الحرب العالمية الثالثة' required='required' type='text'/>
+                </div>
+                <div class='form-group'>
+                    <label>القسم (النشر التلقائي الحي):</label>
+                    <select id='mCategory' required='required'>
+                        <option value='أفلام عربي'>أفلام عربي</option>
+                        <option value='أفلام أجنبي'>أفلام أجنبي</option>
+                    </select>
+                </div>
+                <div class='form-group'>
+                    <label>التصنيف (النوع):</label>
+                    <input id='mGenre' placeholder='كوميدي، فنتازيا، مغامرات' required='required' type='text'/>
+                </div>
+                <div class='form-group'>
+                    <label>سنة الإنتاج:</label>
+                    <input id='mYear' placeholder='2026' required='required' type='number'/>
+                </div>
+                <div class='form-group'>
+                    <label>مدة العرض:</label>
+                    <input id='mDuration' type='text' value='100 دقيقة'/>
+                </div>
+                <div class='form-group'>
+                    <label>الجودة:</label>
+                    <input id='mQuality' type='text' value='FHD'/>
+                </div>
+                <div class='form-group full-width'>
+                    <label>رابط صورة البوستر (URL):</label>
+                    <input id='mPoster' placeholder='https://example.com/poster.jpg' required='required' type='url'/>
+                </div>
+                <div class='form-group full-width'>
+                    <label>قصة الفيلم الكاملة:</label>
+                    <textarea id='mStory' placeholder='اكتب أحداث وقصة الفيلم هنا...' required='required' rows='4'></textarea>
+                </div>
+                
+                <div class='form-group full-width'>
+                    <label>سيرفرات المشاهدة (رابط مباشر، كود iframe أو رابط VK):</label>
+                    <div class="dynamic-wrapper" id="watchInputsContainer">
+                        <div class="dynamic-item">
+                            <input class="m-server-url" placeholder="اسم السيرفر (مثال: سيرفر VIP 1)" required type="text" style="max-width: 200px;"/>
+                            <input class="m-server-link" placeholder="رابط السيرفر أو فيديو VK المباشر" required type="text"/>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add-more" onclick="addWatchInputField(null, null)" style="margin-top:10px;"><i class="fas fa-plus"></i> إضافة سيرفر مشاهدة آخر</button>
+                </div>
+
+                <div class='form-group full-width'>
+                    <label>روابط وسيرفرات التحميل المباشر:</label>
+                    <div class="dynamic-wrapper" id="downloadInputsContainer">
+                        <div class="dynamic-item">
+                            <input class="m-download-url" placeholder="اسم الجودة (مثال: تحميل بجودة 1080p)" required type="text" style="max-width: 200px;"/>
+                            <input class="m-download-link" placeholder="رابط التحميل المباشر" required type="url"/>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add-more" onclick="addDownloadInputField(null, null)" style="margin-top:10px;"><i class="fas fa-plus"></i> إضافة رابط تحميل آخر</button>
+                </div>
+            </div>
+            <button class='btn-publish' type='submit' id="submitBtnText"><i class='fas fa-upload'></i> انشر الفيلم في الموقع وولّد الكود</button>
+            <button class='btn-publish' type='button' style="background:#555; display:none;" id="cancelEditBtn" onclick="resetAdminForm()"><i class='fas fa-times'></i> إلغاء التعديل</button>
+        </form>
+
+        <h3 style='color: #f1c40f; margin-top: 25px;'><i class='fas fa-code'></i> كود المقالة الجاهز لبلوجر للمنصات المتعددة:</h3>
+        <textarea class='code-result' id='generatedBloggerCode' placeholder='سيظهر الكود الخاص ببلوجر هنا فور النشر...' readonly='readonly'></textarea>
+    </div>
+</div>
+
+<script type='text/javascript'>
+    // الداتابيز المحلية الافتراضية
+    let globalDatabase = JSON.parse(localStorage.getItem('familyEgyptMovies_v4')) || [
+        {
+            id: 1,
+            title: "فيلم الحصري التجريبي",
+            category: "أفلام عربي",
+            genre: "دراما، تشويق",
+            year: "2026",
+            duration: "120 دقيقة",
+            quality: "1080p WebRip",
+            poster: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400",
+            story: "هذا فيلم تجريبي مضاف لتوضيح عمل منظومة السيرفرات المتعددة والتحميل المباشر التلقائي بنجاح مع زر النجمة السحري.",
+            servers: [{name: "سيرفر VIP 1", url: btoa(unescape(encodeURIComponent("https://www.w3schools.com/html/mov_bbb.mp4")))}],
+            downloads: [{name: "تحميل جودة العالية 1080p", url: "https://www.w3schools.com/html/mov_bbb.mp4"}]
+        }
+    ];
+    let currentActiveMovie = null;
+    let isAdminLoggedIn = false; 
+    let currentSelectedYear = 'all'; // لتتبع السنة النشطة حالياً
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const menuClose = document.getElementById('menu-close');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+
+    if(menuToggle) menuToggle.addEventListener('click', () => { sidebar.classList.add('active'); overlay.classList.add('active'); });
+    if(menuClose) menuClose.addEventListener('click', () => { sidebar.classList.remove('active'); overlay.classList.remove('active'); });
+    if(overlay) overlay.addEventListener('click', () => { sidebar.classList.remove('active'); overlay.classList.remove('active'); });
+
+    window.addEventListener('DOMContentLoaded', () => {
+        refreshSiteGrids();
+        
+        // إغلاق قائمة النجمة عند الضغط في أي مكان خارجها
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.star-options-menu').forEach(menu => menu.style.display = 'none');
+        });
+    });
+
+    // دالة ذكية لتوليد أزرار السنوات المتوفرة تلقائياً بناءً على أفلام الداتابيز
+    function renderYearsFilter() {
+        const container = document.getElementById('yearsFilterList');
+        if(!container) return;
+        
+        // استخراج السنوات الفريدة وترتيبها من الأحدث للأقدم
+        let years = globalDatabase.map(movie => movie.year.toString().trim());
+        let uniqueYears = [...new Set(years)].sort((a, b) => b - a);
+
+        let html = `<button class="year-btn ${currentSelectedYear === 'all' ? 'active' : ''}" onclick="filterByYear('all')">كل السنوات</button>`;
+        
+        uniqueYears.forEach(year => {
+            if(year) {
+                html += `<button class="year-btn ${currentSelectedYear === year ? 'active' : ''}" onclick="filterByYear('${year}')">${year}</button>`;
+            }
+        });
+        
+        container.innerHTML = html;
+    }
+
+    // دالة التصفية حسب السنة
+    function filterByYear(year) {
+        currentSelectedYear = year;
+        renderYearsFilter(); // لإعادة تعيين كلاس الـ active للزر النشط
+
+        const mainTitle = document.getElementById('main-section-title');
+        const conditionalSections = document.getElementById('conditional-sections');
+
+        if(year === 'all') {
+            mainTitle.innerHTML = `<h2>آخر الأفلام المضافة حديثاً</h2>`;
+            if(conditionalSections) conditionalSections.style.display = "block";
+            refreshSiteGrids(globalDatabase);
+        } else {
+            // فرز الأفلام التي تنتمي لهذه السنة فقط
+            let filtered = globalDatabase.filter(m => m.year.toString().trim() === year);
+            
+            // تحديث العناوين وإخفاء الأقسام الجانبية لمنع التشتيت وعرض أفلام السنة مجمعة
+            mainTitle.innerHTML = `<h2>أفلام سنة ${year} (${filtered.length} فيلم)</h2>`;
+            if(conditionalSections) conditionalSections.style.display = "none";
+            
+            // عرض النتائج المفرزة مباشرة في الشبكة الرئيسية
+            const latestGrid = document.getElementById('latest-grid');
+            if(latestGrid) {
+                latestGrid.innerHTML = "";
+                filtered.forEach(movie => latestGrid.appendChild(createMovieCard(movie)));
+            }
+        }
+    }
+
+    function toggleAdminPanel() {
+        const panel = document.getElementById('adminPanel');
+        if(!panel) return;
+        
+        if (panel.style.display === 'block') {
+            panel.style.display = 'none';
+        } else {
+            if(isAdminLoggedIn) {
+                panel.style.display = 'block';
+                panel.scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+            let pass = prompt("أدخل رمز حماية لوحة التحكم:");
+            if (pass === "20006000") {
+                isAdminLoggedIn = true;
+                panel.style.display = 'block';
+                panel.scrollIntoView({ behavior: 'smooth' });
+                document.querySelectorAll('.star-admin-trigger').forEach(star => star.style.display = 'flex');
+            } else {
+                alert("الرمز غير صحيح!");
+            }
+        }
+    }
+
+    function addWatchInputField(name = null, url = null) {
+        const container = document.getElementById('watchInputsContainer');
+        const div = document.createElement('div');
+        div.className = 'dynamic-item';
+        div.innerHTML = `
+            <input class="m-server-url" placeholder="اسم السيرفر" required type="text" style="max-width: 200px;" value="${name ? name : ''}"/>
+            <input class="m-server-link" placeholder="رابط السيرفر أو فيديو VK المباشر" required type="text" value="${url ? url : ''}"/>
+            <button type="button" class="btn-remove-item" onclick="this.parentElement.remove()"><i class="fas fa-trash"></i></button>
+        `;
+        container.appendChild(div);
+    }
+
+    function addDownloadInputField(name = null, url = null) {
+        const container = document.getElementById('downloadInputsContainer');
+        const div = document.createElement('div');
+        div.className = 'dynamic-item';
+        div.innerHTML = `
+            <input class="m-download-url" placeholder="اسم الجودة" required type="text" style="max-width: 200px;" value="${name ? name : ''}"/>
+            <input class="m-download-link" placeholder="رابط التحميل المباشر" required type="url" value="${url ? url : ''}"/>
+            <button type="button" class="btn-remove-item" onclick="this.parentElement.remove()"><i class="fas fa-trash"></i></button>
+        `;
+        container.appendChild(div);
+    }
+
+    function cleanServerUrl(inputUrl) {
+        let url = inputUrl.trim();
+        if (url.includes('<iframe')) {
+            const match = url.match(/src=["']([^"']+)["']/);
+            url = match ? match[1] : url;
+        }
+        if (url.includes('vkvideo.ru/video') || url.includes('vk.com/video')) {
+            const videoIdMatch = url.match(/video-?([0-9]+_[0-9]+)/);
+            if (videoIdMatch) {
+                const timeMatch = url.match(/[\?&]t=([0-9a-zA-Z]+)/);
+                const timeParam = timeMatch ? `&t=${timeMatch[1]}` : '';
+                url = `https://vk.com/video_ext.php?oid=-${videoIdMatch[1].replace('_', '&id=')}${timeParam}&hd=2`;
+            }
+        }
+        return url;
+    }
+
+    // تفعيل قائمة النجمة عند الضغط عليها لتعرض خياري الحذف أو التعديل
+    function toggleStarMenu(movieId, event) {
+        event.stopPropagation(); // منع فتح تفاصيل الفيلم عند الضغط على النجمة
+        
+        // إغلاق أي قائمة مفتوحة أخرى أولاً
+        document.querySelectorAll('.star-options-menu').forEach(menu => menu.style.display = 'none');
+        
+        const currentMenu = document.getElementById(`starMenu-${movieId}`);
+        if (currentMenu) {
+            currentMenu.style.display = 'flex';
+        }
+    }
+
+    function loadMovieToEdit(movieId, event) {
+        if(event) event.stopPropagation(); 
+        
+        const movie = globalDatabase.find(m => m.id === movieId);
+        if(!movie) return;
+
+        const panel = document.getElementById('adminPanel');
+        panel.style.display = 'block';
+        panel.scrollIntoView({ behavior: 'smooth' });
+
+        document.getElementById('mEditId').value = movie.id;
+        document.getElementById('mTitle').value = movie.title;
+        document.getElementById('mCategory').value = movie.category;
+        document.getElementById('mGenre').value = movie.genre;
+        document.getElementById('mYear').value = movie.year;
+        document.getElementById('mDuration').value = movie.duration;
+        document.getElementById('mQuality').value = movie.quality;
+        document.getElementById('mPoster').value = movie.poster;
+        document.getElementById('mStory').value = movie.story;
+
+        const watchContainer = document.getElementById('watchInputsContainer');
+        watchContainer.innerHTML = "";
+        if(movie.servers && movie.servers.length > 0) {
+            movie.servers.forEach(srv => {
+                const decodedUrl = decodeURIComponent(escape(atob(srv.url)));
+                addWatchInputField(srv.name, decodedUrl);
+            });
+        } else {
+            addWatchInputField(null, null);
+        }
+
+        const downloadContainer = document.getElementById('downloadInputsContainer');
+        downloadContainer.innerHTML = "";
+        if(movie.downloads && movie.downloads.length > 0) {
+            movie.downloads.forEach(dl => {
+                addDownloadInputField(dl.name, dl.url);
+            });
+        } else {
+            addDownloadInputField(null, null);
+        }
+
+        document.getElementById('adminPanelTitle').innerHTML = `<i class='fas fa-edit'></i> وضع التعديل السريع: تعديل بوستر أو روابط العمل الحالي`;
+        document.getElementById('submitBtnText').innerHTML = `<i class='fas fa-save'></i> حفظ التعديلات وتحديث العمل فوراً`;
+        document.getElementById('cancelEditBtn').style.display = "inline-flex";
+    }
+
+    // دالة حذف الفيلم نهائياً
+    function deleteMovie(movieId, event) {
+        if(event) event.stopPropagation();
+        
+        const movie = globalDatabase.find(m => m.id === movieId);
+        if(!movie) return;
+
+        if (confirm(`هل أنت متأكد من حذف فيلم "${movie.title}" نهائياً من الموقع؟`)) {
+            globalDatabase = globalDatabase.filter(m => m.id !== movieId);
+            localStorage.setItem('familyEgyptMovies_v4', JSON.stringify(globalDatabase));
+            alert('تم حذف الفيلم بنجاح.');
+            refreshSiteGrids();
+        }
+    }
+
+    function resetAdminForm() {
+        document.getElementById('movieForm').reset();
+        document.getElementById('mEditId').value = "";
+        
+        document.getElementById('watchInputsContainer').innerHTML = `
+            <div class="dynamic-item">
+                <input class="m-server-url" placeholder="اسم السيرفر (مثال: سيرفر VIP 1)" required type="text" style="max-width: 200px;"/>
+                <input class="m-server-link" placeholder="رابط السيرفر أو فيديو VK المباشر" required type="text"/>
+            </div>
+        `;
+        document.getElementById('downloadInputsContainer').innerHTML = `
+            <div class="dynamic-item">
+                <input class="m-download-url" placeholder="اسم الجودة (مثال: تحميل بجودة 1080p)" required type="text" style="max-width: 200px;"/>
+                <input class="m-download-link" placeholder="رابط التحميل المباشر" required type="url"/>
+            </div>
+        `;
+
+        document.getElementById('adminPanelTitle').innerHTML = `<i class='fas fa-plus-circle'></i> لوحة إضافة ونشر فيلم جديد تلقائياً`;
+        document.getElementById('submitBtnText').innerHTML = `<i class='fas fa-upload'></i> انشر الفيلم في الموقع وولّد الكود</button>`;
+        document.getElementById('cancelEditBtn').style.display = "none";
+    }
+
+    function publishNewMovie(event) {
+        event.preventDefault();
+
+        const editId = document.getElementById('mEditId').value;
+
+        const watchNames = document.querySelectorAll('.m-server-url');
+        const watchLinks = document.querySelectorAll('.m-server-link');
+        let watchServersArray = [];
+        
+        watchNames.forEach((nameInput, index) => {
+            if(nameInput.value.trim() !== "") {
+                const cleanedUrl = cleanServerUrl(watchLinks[index].value);
+                watchServersArray.push({
+                    name: nameInput.value.trim(),
+                    url: btoa(unescape(encodeURIComponent(cleanedUrl)))
+                });
+            }
+        });
+
+        const downloadNames = document.querySelectorAll('.m-download-url');
+        const downloadLinks = document.querySelectorAll('.m-download-link');
+        let downloadLinksArray = [];
+
+        downloadNames.forEach((nameInput, index) => {
+            if(nameInput.value.trim() !== "") {
+                downloadLinksArray.push({
+                    name: nameInput.value.trim(),
+                    url: downloadLinks[index].value.trim()
+                });
+            }
+        });
+
+        const movieData = {
+            id: editId ? parseInt(editId) : Date.now(),
+            title: document.getElementById('mTitle').value,
+            category: document.getElementById('mCategory').value,
+            genre: document.getElementById('mGenre').value,
+            year: document.getElementById('mYear').value,
+            duration: document.getElementById('mDuration').value,
+            quality: document.getElementById('mQuality').value,
+            poster: document.getElementById('mPoster').value,
+            story: document.getElementById('mStory').value,
+            servers: watchServersArray,
+            downloads: downloadLinksArray
+        };
+
+        if(editId) {
+            const index = globalDatabase.findIndex(m => m.id === parseInt(editId));
+            if(index !== -1) globalDatabase[index] = movieData;
+            alert('تم تعديل وحفظ بيانات وروابط العمل بنجاح وكفاءة!');
+        } else {
+            globalDatabase.unshift(movieData);
+            alert('تم حفظ السيرفرات المتعددة ونشر العمل في المنصة حياً وبنجاح!');
+        }
+
+        localStorage.setItem('familyEgyptMovies_v4', JSON.stringify(globalDatabase));
+
+        // توليد الأكواد لبلوجر
+        let bloggerServersHtml = '';
+        movieData.servers.forEach(srv => {
+            bloggerServersHtml += `<button onclick="startVideoInPage('${srv.url}')" class="btn-watch-server" style="background:#e50914; color:#fff; border:none; padding:12px 20px; border-radius:6px; cursor:pointer; font-weight:bold; width:100%; display:flex; justify-content:space-between; align-items:center; margin-top:10px;"><span>${srv.name}</span><i class="fas fa-play"></i></button>\n`;
+        });
+
+        let bloggerDownloadsHtml = '<div class="download-links-grid" style="margin-top:15px; display:grid; gap:10px;">';
+        movieData.downloads.forEach(dl => {
+            bloggerDownloadsHtml += `<a href="${dl.url}" target="_blank" rel="nofollow" style="background:#2ecc71; color:#fff; padding:12px; border-radius:6px; text-align:center; font-weight:bold; text-decoration:none; display:block;">${dl.name} <i class="fas fa-download"></i></a>\n`;
+        });
+        bloggerDownloadsHtml += '</div>';
+
+        const myBloggerCode = `<div class="taqdim-post"><ul><li>${movieData.story}</li></ul></div>\n<div class="tabs1"><div class="detalis-post"><ul><li><span>القصة : </span>${movieData.story}</li><li><span>التصنيف : </span>${movieData.genre}</li><li><span>مدة العرض : </span>${movieData.duration}</li><li><span>جودة العرض : </span>${movieData.quality}</li><li><span>سنة الانتاج : </span>${movieData.year}</li></ul></div><div class="serversfilm"><div class="serversfilm-grid">\n${bloggerServersHtml}\n</div>\n${bloggerDownloadsHtml}\n</div></div>`;
+
+        document.getElementById('generatedBloggerCode').value = myBloggerCode;
+
+        currentSelectedYear = 'all'; // تصفير الفلتر عند النشر لرؤية العمل الجديد
+        refreshSiteGrids();
+        resetAdminForm();
+    }
+
+    function refreshSiteGrids(filteredData = null) {
+        const latestGrid = document.getElementById('latest-grid');
+        const arabicGrid = document.getElementById('arabic-grid');
+        const foreignGrid = document.getElementById('foreign-grid');
+
+        if(!latestGrid) return;
+
+        latestGrid.innerHTML = "";
+        if(arabicGrid) arabicGrid.innerHTML = "";
+        if(foreignGrid) foreignGrid.innerHTML = "";
+
+        let dataSource = filteredData || globalDatabase;
+
+        dataSource.slice(0, 4).forEach(movie => latestGrid.appendChild(createMovieCard(movie)));
+        dataSource.forEach(movie => {
+            if (movie.category === "أفلام عربي" && arabicGrid) arabicGrid.appendChild(createMovieCard(movie));
+            else if (movie.category === "أفلام أجنبي" && foreignGrid) foreignGrid.appendChild(createMovieCard(movie));
+        });
+
+        if(isAdminLoggedIn) {
+            document.querySelectorAll('.star-admin-trigger').forEach(star => star.style.display = 'flex');
+        }
+
+        // تحديث شريط السنوات بناءً على البيانات المتوفرة
+        renderYearsFilter();
+    }
+
+    function createMovieCard(movie) {
+        const card = document.createElement('div');
+        card.className = 'movie-card';
+        card.onclick = () => openMovieDetails(movie);
+
+        card.innerHTML = `
+            <div class="movie-poster-slot" style="background-image: url('${movie.poster}')">
+                <span class="badge-genre">${movie.genre.split('،')[0]}</span>
+                <span class="badge-quality">${movie.quality}</span>
+                <span class="badge-rating"><i class="fas fa-star"></i> ${movie.year}</span>
+                
+                <!-- زر النجمة السحري المطور بخيارات منبثقة -->
+                <div class="star-admin-trigger" onclick="toggleStarMenu(${movie.id}, event)">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="star-options-menu" id="starMenu-${movie.id}">
+                    <button type="button" onclick="loadMovieToEdit(${movie.id}, event)"><i class="fas fa-edit"></i> تعديل</button>
+                    <button type="button" class="delete-opt" onclick="deleteMovie(${movie.id}, event)"><i class="fas fa-trash-alt"></i> حذف</button>
+                </div>
+            </div>
+            <div class="movie-info">
+                <h3 class="movie-title">${movie.title}</h3>
+            </div>
+        `;
+        return card;
+    }
+
+    function openMovieDetails(movie) {
+        currentActiveMovie = movie;
+
+        document.getElementById('modalBgBlur').style.backgroundImage = `url('${movie.poster}')`;
+        document.getElementById('mdPoster').src = movie.poster;
+        document.getElementById('mdTitle').innerText = movie.title;
+        document.getElementById('mdStory').innerText = movie.story;
+        document.getElementById('mdCategory').innerText = movie.category;
+        document.getElementById('mdGenre').innerText = movie.genre;
+        document.getElementById('mdDuration').innerText = movie.duration;
+        document.getElementById('mdQuality').innerText = movie.quality;
+        document.getElementById('mdYear').innerText = movie.year;
+
+        document.getElementById('videoPlayerZone').style.display = "none";
+        document.getElementById('videoPlayerZone').innerHTML = "";
+
+        backToDetailsView();
+
+        document.getElementById('movieModal').style.display = "block";
+        document.body.style.overflow = "hidden";
+    }
+
+    function showServerPage(type) {
+        document.getElementById('step-details-view').style.display = "none";
+        
+        if (type === 'watch') {
+            const wContainer = document.getElementById('watchServersContainer');
+            wContainer.innerHTML = "";
+            
+            if(currentActiveMovie.servers && currentActiveMovie.servers.length > 0) {
+                currentActiveMovie.servers.forEach((srv, index) => {
+                    wContainer.innerHTML += `
+                        <div class="tc-server-item" onclick="startVideoInPage('${srv.url}', this)">
+                            <span>${srv.name}</span><span class="icon-box-w"><i class="fas fa-play"></i></span>
+                        </div>
+                    `;
+                });
+            } else {
+                wContainer.innerHTML = "<p style='color:#aaa; text-align:center;'>لا توجد سيرفرات مشاهدة متاحة</p>";
+            }
+            document.getElementById('step-watch-view').style.display = "block";
+        } else if (type === 'download') {
+            const dContainer = document.getElementById('downloadServersContainer');
+            dContainer.innerHTML = "";
+
+            if(currentActiveMovie.downloads && currentActiveMovie.downloads.length > 0) {
+                currentActiveMovie.downloads.forEach(dl => {
+                    dContainer.innerHTML += `
+                        <a href="${dl.url}" target="_blank" rel="nofollow" class="tc-server-item">
+                            <span>${dl.name}</span><span class="icon-box-d"><i class="fas fa-download"></i></span>
+                        </a>
+                    `;
+                });
+            } else {
+                dContainer.innerHTML = "<p style='color:#aaa; text-align:center;'>لا توجد روابط تحميل متاحة</p>";
+            }
+            document.getElementById('step-download-view').style.display = "block";
+        }
+    }
+
+    function startVideoInPage(encryptedUrl, element) {
+        const playerZone = document.getElementById('videoPlayerZone');
+        const url = decodeURIComponent(escape(atob(encryptedUrl)));
+        
+        playerZone.innerHTML = `
+            <iframe src="${url}" allow="autoplay; encrypted-media" allowfullscreen="true"></iframe>
+            <div class="player-protection-layer" oncontextmenu="return false;"></div>
+        `;
+        playerZone.style.display = "block";
+        playerZone.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function filterMenu(category) {
+        currentSelectedYear = 'all'; // تصفير تصفية السنة عند التنقل عبر القائمة الجانبية
+        const mainTitle = document.getElementById('main-section-title');
+        const conditionalSections = document.getElementById('conditional-sections');
+        
+        if(category === 'all') {
+            mainTitle.innerHTML = `<h2>آخر الأفلام المضافة حديثاً</h2>`;
+            if(conditionalSections) conditionalSections.style.display = "block";
+            refreshSiteGrids(globalDatabase);
+        } else {
+            let filtered = globalDatabase.filter(m => m.category === category);
+            mainTitle.innerHTML = `<h2>قسم ${category}</h2>`;
+            if(conditionalSections) conditionalSections.style.display = "none";
+            
+            const latestGrid = document.getElementById('latest-grid');
+            if(latestGrid) {
+                latestGrid.innerHTML = "";
+                filtered.forEach(movie => latestGrid.appendChild(createMovieCard(movie)));
+            }
+        }
+        sidebar.classList.remove('active');
+        overlay.classList.remove('active');
+    }
+
+    function backToDetailsView() {
+        document.getElementById('videoPlayerZone').innerHTML = "";
+        document.getElementById('videoPlayerZone').style.display = "none";
+
+        document.getElementById('step-watch-view').style.display = "none";
+        document.getElementById('step-download-view').style.display = "none";
+        document.getElementById('step-details-view').style.display = "block";
+    }
+
+    function closeMovieDetails() {
+        document.getElementById('videoPlayerZone').innerHTML = "";
+        document.getElementById('videoPlayerZone').style.display = "none";
+
+        document.getElementById('movieModal').style.display = "none";
+        document.body.style.overflow = "auto";
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.keyCode == 123 || 
+            (e.ctrlKey && e.shiftKey && e.keyCode == 73) || 
+            (e.ctrlKey && e.shiftKey && e.keyCode == 67) || 
+            (e.ctrlKey && e.keyCode == 85)) {
+            e.preventDefault();
+            return false;
+        }
+    });
+</script>
+</body>
+</html>

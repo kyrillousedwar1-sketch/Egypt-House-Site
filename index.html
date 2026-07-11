@@ -260,11 +260,6 @@
             display: none; border: 1px solid #2a2b30; position: relative; aspect-ratio: 16 / 9;
         }
         .video-player-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; z-index: 1; }
-        
-        .player-protection-layer {
-            position: absolute; top: 0; left: 0; width: 100%; height: calc(100% - 45px);
-            background: transparent; z-index: 2; pointer-events: auto;
-        }
 
         /* --- لوحة التحكم --- */
         .admin-panel { 
@@ -993,10 +988,16 @@
 
     function startVideoInPage(encryptedUrl, element) {
         const playerZone = document.getElementById('videoPlayerZone');
-        const url = decodeURIComponent(escape(atob(encryptedUrl)));
+        let url = decodeURIComponent(escape(atob(encryptedUrl)));
+        
+        // هندسة إضافة التشغيل التلقائي إذا لم يكن موجوداً بالرابط لضمان البدء الفوري
+        if (!url.includes('autoplay=')) {
+            url += url.includes('?') ? '&autoplay=1' : '?autoplay=1';
+        }
+        
+        // بناء المشغل بدون طبقة حماية تمنع التفاعل ليعمل الفيديو والنقر فوراً
         playerZone.innerHTML = `
             <iframe src="${url}" allow="autoplay; encrypted-media" allowfullscreen="true"></iframe>
-            <div class="player-protection-layer"></div>
         `;
         playerZone.style.display = "block";
         playerZone.scrollIntoView({ behavior: 'smooth' });

@@ -17,10 +17,6 @@
             padding: 0;
             padding-bottom: 60px;
             overflow-x: hidden;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
         }
 
         header {
@@ -91,6 +87,7 @@
         .sidebar-header h3 { margin: 0; font-size: 20px; color: #e50914; }
         .close-btn { font-size: 24px; color: #fff; cursor: pointer; }
         .sidebar-menu { list-style: none; padding: 0; margin: 0; }
+        .sidebar-menu li { margin-bottom: 5px; }
         .sidebar-menu a {
             display: flex;
             align-items: center;
@@ -269,7 +266,7 @@
             background: transparent; z-index: 2; pointer-events: auto;
         }
 
-        /* --- لوحة التحكم المتوافقة تماماً مع الهواتف والأجهزة المختلفة --- */
+        /* --- لوحة التحكم --- */
         .admin-panel { 
             background-color: #1a1b1e; 
             border-top: 3px solid #e50914; 
@@ -385,15 +382,9 @@
             resize: vertical;
         }
 
-        /* تحسينات الشاشات الصغيرة للهواتف لتفادي التداخل وخروج العناصر */
         @media (max-width: 600px) {
-            .admin-panel {
-                padding: 20px 10px;
-            }
-            .form-grid {
-                grid-template-columns: 1fr;
-                gap: 10px;
-            }
+            .admin-panel { padding: 20px 10px; }
+            .form-grid { grid-template-columns: 1fr; gap: 10px; }
             .dynamic-item {
                 flex-direction: column;
                 align-items: stretch;
@@ -403,27 +394,14 @@
                 border-radius: 8px;
                 border: 1px solid #2a2b30;
             }
-            .dynamic-item input[style*="max-width: 200px;"] {
-                max-width: 100% !important;
-            }
-            .btn-remove-item {
-                padding: 10px;
-                font-size: 14px;
-            }
-            .btn-publish {
-                width: 100%;
-                justify-content: center;
-            }
-            .btn-add-more {
-                width: 100%;
-                text-align: center;
-                justify-content: center;
-                display: flex;
-            }
+            .dynamic-item input[style*="max-width: 200px;"] { max-width: 100% !important; }
+            .btn-remove-item { padding: 10px; font-size: 14px; }
+            .btn-publish { width: 100%; justify-content: center; }
+            .btn-add-more { width: 100%; text-align: center; justify-content: center; display: flex; }
         }
     </style>
 </head>
-<body oncontextmenu='return false;'>
+<body>
 
 <header>
     <div class='nav-right'>
@@ -432,16 +410,13 @@
     </div>
     <div class='nav-left'>
         <button class='admin-toggle-btn' onclick='toggleAdminPanel()'><i class='fas fa-lock'></i> لوحة الإدارة</button>
-        <i class='fas fa-search nav-icon'></i>
+        <i class='fas fa-search nav-icon' onclick="alert('برجاء استخدام شريط السنوات للتصفية السريعة!')"></i>
     </div>
 </header>
 
-<!-- شريط فرز السنوات التفاعلي الذكي الجديد -->
 <div class="years-filter-container">
     <div class="years-label"><i class="fas fa-calendar-days"></i> تصفية بالسنة:</div>
-    <div class="years-list" id="yearsFilterList">
-        <!-- يتم توليد السنوات ديناميكياً هنا عبر الجافاسكريبت -->
-    </div>
+    <div class="years-list" id="yearsFilterList"></div>
 </div>
 
 <div class='sidebar' id='sidebar'>
@@ -451,8 +426,8 @@
     </div>
     <ul class='sidebar-menu'>
         <li><a href='#' onclick="filterMenu('all')"><i class='fas fa-home'></i> الرئيسية</a></li>
-        <li><a href='#arabic-section' onclick="filterMenu('أفلام عربي')"><i class='fas fa-film'></i> أفلام عربي</a></li>
-        <li><a href='#foreign-section' onclick="filterMenu('أفلام أجنبي')"><i class='fas fa-film'></i> أفلام أجنبي</a></li>
+        <li><a href='#' onclick="filterMenu('أفلام عربي')"><i class='fas fa-film'></i> أفلام عربي</a></li>
+        <li><a href='#' onclick="filterMenu('أفلام أجنبي')"><i class='fas fa-film'></i> أفلام أجنبي</a></li>
     </ul>
 </div>
 <div class='overlay' id='overlay'></div>
@@ -577,10 +552,10 @@
                 </div>
                 
                 <div class='form-group full-width'>
-                    <label>سيرفرات المشاهدة (رابط مباشر، كود iframe أو رابط VK):</label>
+                    <label>سيرفرات المشاهدة:</label>
                     <div class="dynamic-wrapper" id="watchInputsContainer">
                         <div class="dynamic-item">
-                            <input class="m-server-url" placeholder="اسم السيرفر (مثال: سيرفر VIP 1)" required type="text" style="max-width: 200px;"/>
+                            <input class="m-server-url" placeholder="اسم السيرفر" required type="text" style="max-width: 200px;"/>
                             <input class="m-server-link" placeholder="رابط السيرفر أو فيديو VK المباشر" required type="text"/>
                         </div>
                     </div>
@@ -591,7 +566,7 @@
                     <label>روابط وسيرفرات التحميل المباشر:</label>
                     <div class="dynamic-wrapper" id="downloadInputsContainer">
                         <div class="dynamic-item">
-                            <input class="m-download-url" placeholder="اسم الجودة (مثال: تحميل بجودة 1080p)" required type="text" style="max-width: 200px;"/>
+                            <input class="m-download-url" placeholder="اسم الجودة" required type="text" style="max-width: 200px;"/>
                             <input class="m-download-link" placeholder="رابط التحميل المباشر" required type="url"/>
                         </div>
                     </div>
@@ -608,7 +583,6 @@
 </div>
 
 <script type='text/javascript'>
-    // الداتابيز المحلية الافتراضية
     let globalDatabase = JSON.parse(localStorage.getItem('familyEgyptMovies_v4')) || [
         {
             id: 1,
@@ -626,7 +600,7 @@
     ];
     let currentActiveMovie = null;
     let isAdminLoggedIn = false; 
-    let currentSelectedYear = 'all'; // لتتبع السنة النشطة حالياً
+    let currentSelectedYear = 'all'; 
 
     const menuToggle = document.getElementById('menu-toggle');
     const menuClose = document.getElementById('menu-close');
@@ -639,19 +613,15 @@
 
     window.addEventListener('DOMContentLoaded', () => {
         refreshSiteGrids();
-        
-        // إغلاق قائمة النجمة عند الضغط في أي مكان خارجها
         document.addEventListener('click', () => {
             document.querySelectorAll('.star-options-menu').forEach(menu => menu.style.display = 'none');
         });
     });
 
-    // دالة ذكية لتوليد أزرار السنوات المتوفرة تلقائياً بناءً على أفلام الداتابيز
     function renderYearsFilter() {
         const container = document.getElementById('yearsFilterList');
         if(!container) return;
         
-        // استخراج السنوات الفريدة وترتيبها من الأحدث للأقدم
         let years = globalDatabase.map(movie => movie.year.toString().trim());
         let uniqueYears = [...new Set(years)].sort((a, b) => b - a);
 
@@ -666,10 +636,9 @@
         container.innerHTML = html;
     }
 
-    // دالة التصفية حسب السنة
     function filterByYear(year) {
         currentSelectedYear = year;
-        renderYearsFilter(); // لإعادة تعيين كلاس الـ active للزر النشط
+        renderYearsFilter(); 
 
         const mainTitle = document.getElementById('main-section-title');
         const conditionalSections = document.getElementById('conditional-sections');
@@ -679,14 +648,10 @@
             if(conditionalSections) conditionalSections.style.display = "block";
             refreshSiteGrids(globalDatabase);
         } else {
-            // فرز الأفلام التي تنتمي لهذه السنة فقط
             let filtered = globalDatabase.filter(m => m.year.toString().trim() === year);
-            
-            // تحديث العناوين وإخفاء الأقسام الجانبية لمنع التشتيت وعرض أفلام السنة مجمعة
             mainTitle.innerHTML = `<h2>أفلام سنة ${year} (${filtered.length} فيلم)</h2>`;
             if(conditionalSections) conditionalSections.style.display = "none";
             
-            // عرض النتائج المفرزة مباشرة في الشبكة الرئيسية
             const latestGrid = document.getElementById('latest-grid');
             if(latestGrid) {
                 latestGrid.innerHTML = "";
@@ -760,13 +725,9 @@
         return url;
     }
 
-    // تفعيل قائمة النجمة عند الضغط عليها لتعرض خياري الحذف أو التعديل
     function toggleStarMenu(movieId, event) {
-        event.stopPropagation(); // منع فتح تفاصيل الفيلم عند الضغط على النجمة
-        
-        // إغلاق أي قائمة مفتوحة أخرى أولاً
+        event.stopPropagation(); 
         document.querySelectorAll('.star-options-menu').forEach(menu => menu.style.display = 'none');
-        
         const currentMenu = document.getElementById(`starMenu-${movieId}`);
         if (currentMenu) {
             currentMenu.style.display = 'flex';
@@ -775,7 +736,6 @@
 
     function loadMovieToEdit(movieId, event) {
         if(event) event.stopPropagation(); 
-        
         const movie = globalDatabase.find(m => m.id === movieId);
         if(!movie) return;
 
@@ -819,10 +779,8 @@
         document.getElementById('cancelEditBtn').style.display = "inline-flex";
     }
 
-    // دالة حذف الفيلم نهائياً
     function deleteMovie(movieId, event) {
         if(event) event.stopPropagation();
-        
         const movie = globalDatabase.find(m => m.id === movieId);
         if(!movie) return;
 
@@ -837,30 +795,26 @@
     function resetAdminForm() {
         document.getElementById('movieForm').reset();
         document.getElementById('mEditId').value = "";
-        
         document.getElementById('watchInputsContainer').innerHTML = `
             <div class="dynamic-item">
-                <input class="m-server-url" placeholder="اسم السيرفر (مثال: سيرفر VIP 1)" required type="text" style="max-width: 200px;"/>
+                <input class="m-server-url" placeholder="اسم السيرفر" required type="text" style="max-width: 200px;"/>
                 <input class="m-server-link" placeholder="رابط السيرفر أو فيديو VK المباشر" required type="text"/>
             </div>
         `;
         document.getElementById('downloadInputsContainer').innerHTML = `
             <div class="dynamic-item">
-                <input class="m-download-url" placeholder="اسم الجودة (مثال: تحميل بجودة 1080p)" required type="text" style="max-width: 200px;"/>
+                <input class="m-download-url" placeholder="اسم الجودة" required type="text" style="max-width: 200px;"/>
                 <input class="m-download-link" placeholder="رابط التحميل المباشر" required type="url"/>
             </div>
         `;
-
         document.getElementById('adminPanelTitle').innerHTML = `<i class='fas fa-plus-circle'></i> لوحة إضافة ونشر فيلم جديد تلقائياً`;
-        document.getElementById('submitBtnText').innerHTML = `<i class='fas fa-upload'></i> انشر الفيلم في الموقع وولّد الكود</button>`;
+        document.getElementById('submitBtnText').innerHTML = `<i class='fas fa-upload'></i> انشر الفيلم في الموقع وولّد الكود`;
         document.getElementById('cancelEditBtn').style.display = "none";
     }
 
     function publishNewMovie(event) {
         event.preventDefault();
-
         const editId = document.getElementById('mEditId').value;
-
         const watchNames = document.querySelectorAll('.m-server-url');
         const watchLinks = document.querySelectorAll('.m-server-link');
         let watchServersArray = [];
@@ -913,7 +867,6 @@
 
         localStorage.setItem('familyEgyptMovies_v4', JSON.stringify(globalDatabase));
 
-        // توليد الأكواد لبلوجر
         let bloggerServersHtml = '';
         movieData.servers.forEach(srv => {
             bloggerServersHtml += `<button onclick="startVideoInPage('${srv.url}')" class="btn-watch-server" style="background:#e50914; color:#fff; border:none; padding:12px 20px; border-radius:6px; cursor:pointer; font-weight:bold; width:100%; display:flex; justify-content:space-between; align-items:center; margin-top:10px;"><span>${srv.name}</span><i class="fas fa-play"></i></button>\n`;
@@ -928,8 +881,7 @@
         const myBloggerCode = `<div class="taqdim-post"><ul><li>${movieData.story}</li></ul></div>\n<div class="tabs1"><div class="detalis-post"><ul><li><span>القصة : </span>${movieData.story}</li><li><span>التصنيف : </span>${movieData.genre}</li><li><span>مدة العرض : </span>${movieData.duration}</li><li><span>جودة العرض : </span>${movieData.quality}</li><li><span>سنة الانتاج : </span>${movieData.year}</li></ul></div><div class="serversfilm"><div class="serversfilm-grid">\n${bloggerServersHtml}\n</div>\n${bloggerDownloadsHtml}\n</div></div>`;
 
         document.getElementById('generatedBloggerCode').value = myBloggerCode;
-
-        currentSelectedYear = 'all'; // تصفير الفلتر عند النشر لرؤية العمل الجديد
+        currentSelectedYear = 'all'; 
         refreshSiteGrids();
         resetAdminForm();
     }
@@ -956,8 +908,6 @@
         if(isAdminLoggedIn) {
             document.querySelectorAll('.star-admin-trigger').forEach(star => star.style.display = 'flex');
         }
-
-        // تحديث شريط السنوات بناءً على البيانات المتوفرة
         renderYearsFilter();
     }
 
@@ -971,8 +921,6 @@
                 <span class="badge-genre">${movie.genre.split('،')[0]}</span>
                 <span class="badge-quality">${movie.quality}</span>
                 <span class="badge-rating"><i class="fas fa-star"></i> ${movie.year}</span>
-                
-                <!-- زر النجمة السحري المطور بخيارات منبثقة -->
                 <div class="star-admin-trigger" onclick="toggleStarMenu(${movie.id}, event)">
                     <i class="fas fa-star"></i>
                 </div>
@@ -990,7 +938,6 @@
 
     function openMovieDetails(movie) {
         currentActiveMovie = movie;
-
         document.getElementById('modalBgBlur').style.backgroundImage = `url('${movie.poster}')`;
         document.getElementById('mdPoster').src = movie.poster;
         document.getElementById('mdTitle').innerText = movie.title;
@@ -1005,18 +952,15 @@
         document.getElementById('videoPlayerZone').innerHTML = "";
 
         backToDetailsView();
-
         document.getElementById('movieModal').style.display = "block";
         document.body.style.overflow = "hidden";
     }
 
     function showServerPage(type) {
         document.getElementById('step-details-view').style.display = "none";
-        
         if (type === 'watch') {
             const wContainer = document.getElementById('watchServersContainer');
             wContainer.innerHTML = "";
-            
             if(currentActiveMovie.servers && currentActiveMovie.servers.length > 0) {
                 currentActiveMovie.servers.forEach((srv, index) => {
                     wContainer.innerHTML += `
@@ -1032,7 +976,6 @@
         } else if (type === 'download') {
             const dContainer = document.getElementById('downloadServersContainer');
             dContainer.innerHTML = "";
-
             if(currentActiveMovie.downloads && currentActiveMovie.downloads.length > 0) {
                 currentActiveMovie.downloads.forEach(dl => {
                     dContainer.innerHTML += `
@@ -1051,17 +994,16 @@
     function startVideoInPage(encryptedUrl, element) {
         const playerZone = document.getElementById('videoPlayerZone');
         const url = decodeURIComponent(escape(atob(encryptedUrl)));
-        
         playerZone.innerHTML = `
             <iframe src="${url}" allow="autoplay; encrypted-media" allowfullscreen="true"></iframe>
-            <div class="player-protection-layer" oncontextmenu="return false;"></div>
+            <div class="player-protection-layer"></div>
         `;
         playerZone.style.display = "block";
         playerZone.scrollIntoView({ behavior: 'smooth' });
     }
 
     function filterMenu(category) {
-        currentSelectedYear = 'all'; // تصفير تصفية السنة عند التنقل عبر القائمة الجانبية
+        currentSelectedYear = 'all'; 
         const mainTitle = document.getElementById('main-section-title');
         const conditionalSections = document.getElementById('conditional-sections');
         
@@ -1087,7 +1029,6 @@
     function backToDetailsView() {
         document.getElementById('videoPlayerZone').innerHTML = "";
         document.getElementById('videoPlayerZone').style.display = "none";
-
         document.getElementById('step-watch-view').style.display = "none";
         document.getElementById('step-download-view').style.display = "none";
         document.getElementById('step-details-view').style.display = "block";
@@ -1096,20 +1037,9 @@
     function closeMovieDetails() {
         document.getElementById('videoPlayerZone').innerHTML = "";
         document.getElementById('videoPlayerZone').style.display = "none";
-
         document.getElementById('movieModal').style.display = "none";
         document.body.style.overflow = "auto";
     }
-
-    document.addEventListener('keydown', function(e) {
-        if (e.keyCode == 123 || 
-            (e.ctrlKey && e.shiftKey && e.keyCode == 73) || 
-            (e.ctrlKey && e.shiftKey && e.keyCode == 67) || 
-            (e.ctrlKey && e.keyCode == 85)) {
-            e.preventDefault();
-            return false;
-        }
-    });
 </script>
 </body>
 </html>

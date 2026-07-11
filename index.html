@@ -164,7 +164,7 @@
         .section-header h2 { margin: 0; font-size: 20px; font-weight: bold; }
 
         .movie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; }
-        .movie-grid:empty::after { content: "لا توجد أفلام مضافة في هذا القسم حالياً."; color: #777; font-size: 14px; padding: 10px; }
+        .movie-grid:empty::after { content: "لا توجد أعمال مضافة في هذا القسم حالياً."; color: #777; font-size: 14px; padding: 10px; }
         
         /* كارد العمل والنجمة الذكية */
         .movie-card {
@@ -424,6 +424,8 @@
         <li><a href='#' onclick="filterMenu('all')"><i class='fas fa-home'></i> الرئيسية</a></li>
         <li><a href='#' onclick="filterMenu('أفلام عربي')"><i class='fas fa-film'></i> أفلام عربي</a></li>
         <li><a href='#' onclick="filterMenu('أفلام أجنبي')"><i class='fas fa-film'></i> أفلام أجنبي</a></li>
+        <li><a href='#' onclick="filterMenu('مسلسلات عربية')"><i class='fas fa-tv'></i> مسلسلات عربية</a></li>
+        <li><a href='#' onclick="filterMenu('قسم متنوع')"><i class='fas fa-folder-open'></i> قسم متنوع</a></li>
     </ul>
 </div>
 <div class='overlay' id='overlay'></div>
@@ -436,7 +438,7 @@
 
 <div class='main-container'>
     <div id="home-sections-wrapper">
-        <div class='section-header' id="main-section-title"><h2>آخر الأفلام المضافة حديثاً</h2></div>
+        <div class='section-header' id="main-section-title"><h2>آخر الأعمال المضافة حديثاً</h2></div>
         <div class='movie-grid' id='latest-grid'></div>
 
         <div id="conditional-sections">
@@ -445,6 +447,12 @@
 
             <div class='section-header' id='foreign-section'><h2>قسم الأفلام الأجنبيّة</h2></div>
             <div class='movie-grid' id='foreign-grid'></div>
+
+            <div class='section-header' id='series-section'><h2>قسم المسلسلات العربية</h2></div>
+            <div class='movie-grid' id='series-grid'></div>
+
+            <div class='section-header' id='misc-section'><h2>القسم المتنوع</h2></div>
+            <div class='movie-grid' id='misc-grid'></div>
         </div>
     </div>
 </div>
@@ -455,11 +463,11 @@
         <i class='fas fa-times close-modal-top' onclick='closeMovieDetails()'></i>
         
         <div id='step-details-view'>
-            <img alt='بوستر الفيلم' class='tc-details-poster' id='mdPoster' src=''/>
+            <img alt='بوستر العمل' class='tc-details-poster' id='mdPoster' src=''/>
             <div class='movie-main-title' id='mdTitle'></div>
             
             <div class='info-box'>
-                <p class='info-box-title'><i class='fas fa-align-right'></i> قصة الفيلم</p>
+                <p class='info-box-title'><i class='fas fa-align-right'></i> قصة العمل</p>
                 <div id='mdStory' style='line-height: 1.6; color: #ccc; font-size: 14px;'></div>
             </div>
 
@@ -467,10 +475,10 @@
                 <p class='info-box-title'><i class='fas fa-info-circle'></i> تفاصيل العرض</p>
                 <ul class='info-list'>
                     <li><i class='fas fa-film'></i> القسم المضاف: <span id='mdCategory'></span></li>
-                    <li><i class='fas fa-tags'></i> نوع وتصنيف الفيلم: <span id='mdGenre'></span></li>
+                    <li><i class='fas fa-tags'></i> نوع وتصنيف العمل: <span id='mdGenre'></span></li>
                     <li><i class='fas fa-clock'></i> مدة العرض الإجمالية: <span id='mdDuration'></span></li>
                     <li><i class='fas fa-video'></i> جودة العرض المتاحة: <span id='mdQuality'></span></li>
-                    <li><i class='fas fa-calendar-alt'></i> سنة إصدار الفيلم: <span id='mdYear'></span></li>
+                    <li><i class='fas fa-calendar-alt'></i> سنة الإصدار: <span id='mdYear'></span></li>
                 </ul>
             </div>
 
@@ -498,7 +506,7 @@
 
         <div class='server-page-view' id='step-download-view'>
             <button class='btn-back-to-details' onclick='backToDetailsView()'><i class='fas fa-arrow-right'></i> عودة للتفاصيل</button>
-            <div class='server-section-title down-color'>اختر جودة التحميل المباشر المطلوبة للفيلم</div>
+            <div class='server-section-title down-color'>اختر جودة التحميل المباشر المطلوبة للعمل</div>
             <div class='tc-servers-grid' id='downloadServersContainer'></div>
         </div>
 
@@ -507,32 +515,34 @@
 
 <div class='admin-panel' id='adminPanel'>
     <div class='main-container'>
-        <h2 style='color: #e50914; margin-bottom: 25px;' id="adminPanelTitle"><i class='fas fa-plus-circle'></i> لوحة إضافة ونشر فيلم جديد تلقائياً</h2>
+        <h2 style='color: #e50914; margin-bottom: 25px;' id="adminPanelTitle"><i class='fas fa-plus-circle'></i> لوحة إضافة ونشر عمل جديد تلقائياً</h2>
         <form id='movieForm' onsubmit='publishNewMovie(event)'>
             <input type="hidden" id="mEditId" value="">
             <div class='form-grid'>
                 <div class='form-group'>
-                    <label>اسم الفيلم بالكامل:</label>
-                    <input id='mTitle' placeholder='مثال: فيلم الحرب العالمية الثالثة' required='required' type='text'/>
+                    <label>اسم العمل بالكامل:</label>
+                    <input id='mTitle' placeholder='مثال: مسلسل الاختيار الحلقات كاملة' required='required' type='text'/>
                 </div>
                 <div class='form-group'>
                     <label>القسم (النشر التلقائي الحي):</label>
                     <select id='mCategory' required='required'>
                         <option value='أفلام عربي'>أفلام عربي</option>
                         <option value='أفلام أجنبي'>أفلام أجنبي</option>
+                        <option value='مسلسلات عربية'>مسلسلات عربية</option>
+                        <option value='قسم متنوع'>قسم متنوع</option>
                     </select>
                 </div>
                 <div class='form-group'>
                     <label>التصنيف (النوع):</label>
-                    <input id='mGenre' placeholder='كوميدي، فنتازيا، مغامرات' required='required' type='text'/>
+                    <input id='mGenre' placeholder='كوميدي، دراما، تشويق' required='required' type='text'/>
                 </div>
                 <div class='form-group'>
                     <label>سنة الإنتاج:</label>
                     <input id='mYear' placeholder='2026' required='required' type='number'/>
                 </div>
                 <div class='form-group'>
-                    <label>مدة العرض:</label>
-                    <input id='mDuration' type='text' value='100 دقيقة'/>
+                    <label>مدة العرض / عدد الحلقات:</label>
+                    <input id='mDuration' type='text' value='45 دقيقة'/>
                 </div>
                 <div class='form-group'>
                     <label>الجودة الافتراضية:</label>
@@ -543,8 +553,8 @@
                     <input id='mPoster' placeholder='https://example.com/poster.jpg' required='required' type='url'/>
                 </div>
                 <div class='form-group full-width'>
-                    <label>قصة الفيلم الكاملة:</label>
-                    <textarea id='mStory' placeholder='اكتب أحداث وقصة الفيلم هنا...' required='required' rows='4'></textarea>
+                    <label>قصة العمل الكاملة:</label>
+                    <textarea id='mStory' placeholder='اكتب تفاصيل وأحداث العمل هنا...' required='required' rows='4'></textarea>
                 </div>
                 
                 <div class='form-group full-width'>
@@ -569,7 +579,7 @@
                     <button type="button" class="btn-add-more" onclick="addDownloadInputField(null, null)" style="margin-top:10px;"><i class="fas fa-plus"></i> إضافة رابط تحميل لجودة أخرى</button>
                 </div>
             </div>
-            <button class='btn-publish' type='submit' id="submitBtnText"><i class='fas fa-upload'></i> انشر الفيلم في الموقع وولّد الكود الجديد</button>
+            <button class='btn-publish' type='submit' id="submitBtnText"><i class='fas fa-upload'></i> انشر العمل في الموقع وولّد الكود الجديد</button>
             <button class='btn-publish' type='button' style="background:#555; display:none;" id="cancelEditBtn" onclick="resetAdminForm()"><i class='fas fa-times'></i> إلغاء التعديل</button>
         </form>
 
@@ -582,19 +592,17 @@
     let globalDatabase = JSON.parse(localStorage.getItem('familyEgyptMovies_v4')) || [
         {
             id: 1,
-            title: "فيلم الحصري التجريبي",
+            title: "عمل تجريبي حصري",
             category: "أفلام عربي",
             genre: "دراما، تشويق",
             year: "2026",
             duration: "120 دقيقة",
             quality: "1080p WebRip",
             poster: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400",
-            story: "هذا فيلم تجريبي مضاف لتوضيح عمل منظومة السيرفرات المتعددة والتحميل المباشر التلقائي بنجاح مع زر النجمة السحري.",
+            story: "هذا عمل تجريبي مضاف لتوضيح عمل منظومة السيرفرات المتعددة والتحميل المباشر التلقائي بنجاح مع زر النجمة السحري والأقسام الجديدة.",
             servers: [{name: "سيرفر VIP 1", url: btoa(unescape(encodeURIComponent("https://vk.com/video_ext.php?oid=-224194782&id=456239019&hd=2")))}],
             downloads: [
-                {name: "تحميل جودة العالية 1080p", url: "https://www.w3schools.com/html/mov_bbb.mp4"},
-                {name: "تحميل جودة متوسطة 720p", url: "https://www.w3schools.com/html/mov_bbb.mp4"},
-                {name: "تحميل جودة اقتصادية 480p", url: "https://www.w3schools.com/html/mov_bbb.mp4"}
+                {name: "تحميل جودة العالية 1080p", url: "https://www.w3schools.com/html/mov_bbb.mp4"}
             ]
         }
     ];
@@ -644,12 +652,12 @@
         const conditionalSections = document.getElementById('conditional-sections');
 
         if(year === 'all') {
-            mainTitle.innerHTML = `<h2>آخر الأفلام المضافة حديثاً</h2>`;
+            mainTitle.innerHTML = `<h2>آخر الأعمال المضافة حديثاً</h2>`;
             if(conditionalSections) conditionalSections.style.display = "block";
             refreshSiteGrids(globalDatabase);
         } else {
             let filtered = globalDatabase.filter(m => m.year.toString().trim() === year);
-            mainTitle.innerHTML = `<h2>أفلام سنة ${year} (${filtered.length} فيلم)</h2>`;
+            mainTitle.innerHTML = `<h2>أعمال سنة ${year} (${filtered.length} عمل)</h2>`;
             if(conditionalSections) conditionalSections.style.display = "none";
             
             const latestGrid = document.getElementById('latest-grid');
@@ -784,10 +792,10 @@
         const movie = globalDatabase.find(m => m.id === movieId);
         if(!movie) return;
 
-        if (confirm(`هل أنت متأكد من حذف فيلم "${movie.title}" نهائياً من الموقع؟`)) {
+        if (confirm(`هل أنت متأكد من حذف "${movie.title}" نهائياً من الموقع؟`)) {
             globalDatabase = globalDatabase.filter(m => m.id !== movieId);
             localStorage.setItem('familyEgyptMovies_v4', JSON.stringify(globalDatabase));
-            alert('تم حذف الفيلم بنجاح.');
+            alert('تم حذف العمل بنجاح.');
             refreshSiteGrids();
         }
     }
@@ -797,7 +805,7 @@
         document.getElementById('mEditId').value = "";
         document.getElementById('watchInputsContainer').innerHTML = `
             <div class="dynamic-item">
-                <input class="m-server-url" placeholder="اسم السيرفر" required type="text" style="max-width: 200px warm;"/>
+                <input class="m-server-url" placeholder="اسم السيرفر" required type="text" style="max-width: 200px;"/>
                 <input class="m-server-link" placeholder="رابط السيرفر أو فيديو VK المباشر" required type="text"/>
             </div>
         `;
@@ -807,8 +815,8 @@
                 <input class="m-download-link" placeholder="رابط التحميل المباشر" required type="url"/>
             </div>
         `;
-        document.getElementById('adminPanelTitle').innerHTML = `<i class='fas fa-plus-circle'></i> لوحة إضافة ونشر فيلم جديد تلقائياً`;
-        document.getElementById('submitBtnText').innerHTML = `<i class='fas fa-upload'></i> انشر الفيلم في الموقع وولّد الكود`;
+        document.getElementById('adminPanelTitle').innerHTML = `<i class='fas fa-plus-circle'></i> لوحة إضافة ونشر عمل جديد تلقائياً`;
+        document.getElementById('submitBtnText').innerHTML = `<i class='fas fa-upload'></i> انشر العمل في الموقع وولّد الكود`;
         document.getElementById('cancelEditBtn').style.display = "none";
     }
 
@@ -878,7 +886,7 @@
         });
         bloggerDownloadsHtml += '</div>';
 
-        const myBloggerCode = `<div class="taqdim-post"><ul><li>${movieData.story}</li></ul></div>\n<div class="tabs1"><div class="detalis-post"><ul><li><span>القصة : </span>${movieData.story}</li><li><span>التصنيف : </span>${movieData.genre}</li><li><span>مدة العرض : </span>${movieData.duration}</li><li><span>جودة العرض : </span>${movieData.quality}</li><li><span>سنة الانتاج : </span>${movieData.year}</li></ul></div><div class="serversfilm"><div class="serversfilm-grid">\n${bloggerServersHtml}\n</div>\n${bloggerDownloadsHtml}\n</div></div>`;
+        const myBloggerCode = `<div class="taqdim-post"><ul><li>${movieData.story}</li></ul></div>\n<div class="tabs1"><div class="detalis-post"><ul><li><span>القصة : </span>${movieData.story}</li><li><span>التصنيف : </span>${movieData.genre}</li><li><span>مدة العرض / الحلقات : </span>${movieData.duration}</li><li><span>جودة العرض : </span>${movieData.quality}</li><li><span>سنة الانتاج : </span>${movieData.year}</li></ul></div><div class="serversfilm"><div class="serversfilm-grid">\n${bloggerServersHtml}\n</div>\n${bloggerDownloadsHtml}\n</div></div>`;
 
         document.getElementById('generatedBloggerCode').value = myBloggerCode;
         currentSelectedYear = 'all'; 
@@ -890,19 +898,28 @@
         const latestGrid = document.getElementById('latest-grid');
         const arabicGrid = document.getElementById('arabic-grid');
         const foreignGrid = document.getElementById('foreign-grid');
+        const seriesGrid = document.getElementById('series-grid');
+        const miscGrid = document.getElementById('misc-grid');
 
         if(!latestGrid) return;
 
         latestGrid.innerHTML = "";
         if(arabicGrid) arabicGrid.innerHTML = "";
         if(foreignGrid) foreignGrid.innerHTML = "";
+        if(seriesGrid) seriesGrid.innerHTML = "";
+        if(miscGrid) miscGrid.innerHTML = "";
 
         let dataSource = filteredData || globalDatabase;
 
+        // عرض أحدث 4 أعمال في الرئيسية
         dataSource.slice(0, 4).forEach(movie => latestGrid.appendChild(createMovieCard(movie)));
+        
+        // توزيع دقيق وحي حسب القسم
         dataSource.forEach(movie => {
             if (movie.category === "أفلام عربي" && arabicGrid) arabicGrid.appendChild(createMovieCard(movie));
             else if (movie.category === "أفلام أجنبي" && foreignGrid) foreignGrid.appendChild(createMovieCard(movie));
+            else if (movie.category === "مسلسلات عربية" && seriesGrid) seriesGrid.appendChild(createMovieCard(movie));
+            else if (movie.category === "قسم متنوع" && miscGrid) miscGrid.appendChild(createMovieCard(movie));
         });
 
         if(isAdminLoggedIn) {
@@ -999,7 +1016,6 @@
             url += url.includes('?') ? '&autoplay=1' : '?autoplay=1';
         }
         
-        // جدار الحماية (Sandbox): يعزل الفيديو تماماً ويمنع النوافذ المنبثقة والإعلانات والمقترحات الخارجية المزعجة
         playerZone.innerHTML = `
             <iframe src="${url}" 
                     allow="autoplay; encrypted-media" 
@@ -1017,7 +1033,7 @@
         const conditionalSections = document.getElementById('conditional-sections');
         
         if(category === 'all') {
-            mainTitle.innerHTML = `<h2>آخر الأفلام المضافة حديثاً</h2>`;
+            mainTitle.innerHTML = `<h2>آخر الأعمال المضافة حديثاً</h2>`;
             if(conditionalSections) conditionalSections.style.display = "block";
             refreshSiteGrids(globalDatabase);
         } else {
